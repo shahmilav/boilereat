@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+
+if ! command -v npm >/dev/null; then
+  echo "Need npm on your PATH." >&2
+  exit 1
+fi
+
+if lsof -nP -iTCP:5050 -sTCP:LISTEN >/dev/null 2>&1; then
+  echo "Already running at http://127.0.0.1:5050" >&2
+  exit 1
+fi
+
+if [[ ! -d frontend/node_modules ]]; then
+  npm install --prefix frontend
+fi
+
+echo "Boilereat → http://127.0.0.1:5050"
+exec npm run dev --prefix frontend
