@@ -1,10 +1,8 @@
 import { json } from '@sveltejs/kit'
-import { fetchPurdue, maxAgeFor } from '#lib/server/purdue.js'
+import { cacheHeaders, fetchPurdue } from '#lib/server/purdue.js'
 
 function cached(data, status, hit, path) {
-  const headers = status === 200
-    ? { 'cache-control': `public, max-age=${maxAgeFor(path)}`, 'x-cache': hit ? 'HIT' : 'MISS' }
-    : undefined
+  const headers = status === 200 ? cacheHeaders(path, hit) : undefined
   return json(data, { status, headers })
 }
 

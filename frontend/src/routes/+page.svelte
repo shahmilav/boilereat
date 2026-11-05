@@ -118,7 +118,7 @@
 
   async function loadLocations() {
     try {
-      const response = await fetch('/api/locations', { cache: 'no-cache' })
+      const response = await fetch('/api/locations')
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Could not load locations.')
       locations = data.locations || []
@@ -150,7 +150,7 @@
     }
     try {
       const params = new URLSearchParams({ location: currentLocation, date: currentDate })
-      const response = await fetch(`/api/menu?${params}`, { cache: 'no-cache' })
+      const response = await fetch(`/api/menu?${params}`)
       const data = await response.json()
       if (id !== requestId) return
       if (!response.ok) throw new Error(data.error || 'Could not load that menu.')
@@ -171,7 +171,7 @@
     if (cached) tomorrowMenu = cached
     try {
       const params = new URLSearchParams({ location: place, date: day })
-      const response = await fetch(`/api/menu?${params}`, { cache: 'no-cache' })
+      const response = await fetch(`/api/menu?${params}`)
       const data = await response.json()
       if (id !== tomorrowRequest) return
       if (!response.ok) throw new Error(data.error || 'Could not load that menu.')

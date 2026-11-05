@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit'
-import { fetchPurdue, maxAgeFor } from '#lib/server/purdue.js'
+import { cacheHeaders, fetchPurdue } from '#lib/server/purdue.js'
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
@@ -17,7 +17,7 @@ export async function GET({ url }) {
   const path = `/locations/${encodeURIComponent(location)}/${day}`
   const { data, status, hit } = await fetchPurdue(path)
   const headers = status === 200
-    ? { 'cache-control': `public, max-age=${maxAgeFor(path)}`, 'x-cache': hit ? 'HIT' : 'MISS' }
+    ? { ...cacheHeaders(path, hit), 'netlify-vary': 'query=location|date' }
     : undefined
   return json(data, { status, headers })
 }

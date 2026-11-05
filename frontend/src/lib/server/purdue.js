@@ -18,6 +18,15 @@ export function maxAgeFor(path) {
   return Math.round(ttlFor(path) / 1000)
 }
 
+export function cacheHeaders(path, hit) {
+  const age = maxAgeFor(path)
+  return {
+    'cache-control': `public, max-age=${age}`,
+    'netlify-cdn-cache-control': `public, durable, max-age=${age}, stale-while-revalidate=${age}`,
+    'x-cache': hit ? 'HIT' : 'MISS',
+  }
+}
+
 function readFresh(path) {
   const entry = cache.get(path)
   if (!entry || entry.expires <= Date.now()) return null
